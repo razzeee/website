@@ -7,6 +7,11 @@
     "public/locales/**",
     "public/mockServiceWorker.js",
     "pnpm-lock.yaml",
-    "src/data/countries.topo.json"
+    "src/data/countries.topo.json",
+    "experiments/start/.output/**",
+    "experiments/start/.tanstack/**",
+    "experiments/start/dist/**",
+    "experiments/start/src/routeTree.gen.ts",
+    "experiments/start/pnpm-lock.yaml"
   ]
 }

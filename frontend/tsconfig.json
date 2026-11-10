@@ -33,5 +33,10 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "**/*.stories.tsx", "**/*.msw.ts"]
+  "exclude": [
+    "node_modules",
+    "experiments",
+    "**/*.stories.tsx",
+    "**/*.msw.ts"
+  ]
 }
