@@ -36,6 +36,10 @@ export const getGetTranslationQueueMetadataTranslationsQueueGetResponseMock = (
   ).map(() => ({
     app_id: faker.string.alpha({ length: { min: 10, max: 20 } }),
     name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    reasons: Array.from(
+      { length: faker.number.int({ min: 1, max: 10 }) },
+      (_, i) => i + 1,
+    ).map(() => faker.string.alpha({ length: { min: 10, max: 20 } })),
   })),
   indexing: faker.datatype.boolean(),
   first_checks_pending: faker.datatype.boolean(),
