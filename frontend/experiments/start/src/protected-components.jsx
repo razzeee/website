@@ -16,7 +16,8 @@ export function ProtectedPage({ layout, locale, children }) {
 
 export const protectedComponents = {
   "app-purchase-legacy": lazy(
-    () => import("../../../app/[locale]/apps/[appId]/purchase/purchase-client"),
+    () =>
+      import("../../../app/[locale]/apps/purchase/[appId]/app-purchase-client"),
   ),
   "app-purchase": lazy(
     () =>
