@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-        # 6.0.2
+      # 6.0.2
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -92,10 +92,34 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Verify build
+      - name: Install Start experiment dependencies
+        if: steps.client.outputs.changed == 'true'
+        working-directory: ./frontend/experiments/start
+        run: pnpm install --frozen-lockfile
+
+      - name: Test generated client consumers
+        if: steps.client.outputs.changed == 'true'
+        working-directory: ./frontend
+        run: pnpm test
+
+      - name: Test Start contracts
+        if: steps.client.outputs.changed == 'true'
+        working-directory: ./frontend/experiments/start
+        run: pnpm test
+        env:
+          REDIS_URL: redis://127.0.0.1:6379
+
+      - name: Verify Next build
         if: steps.client.outputs.changed == 'true'
         working-directory: ./frontend
         run: pnpm build
+
+      - name: Verify Start build
+        if: steps.client.outputs.changed == 'true'
+        working-directory: ./frontend/experiments/start
+        run: pnpm build
+        env:
+          NEXT_PUBLIC_SENTRY_DSN: http://public@127.0.0.1:4101/1
 
       - name: Commit and push if changed
         if: steps.client.outputs.changed == 'true'
