@@ -64,7 +64,7 @@ prototype uses a fixed development namespace, which must be cleared between buil
 The cache does not reproduce every Next ISR/L1/tag behavior; expiry and operational
 semantics require staging verification. Retired release namespaces need cleanup.
 
-The dispatcher now adapts all 71 source page shapes: home, app detail,
+The dispatcher adapts 71 of the current 74 source page shapes: home, app detail,
 category/subcategory, eight collections, search, about, setup/distro, install,
 badges, feeds, languages, consultants, privacy/terms, builds and its three subroutes,
 statistics, banner preview, server-error/unauthorized pages, five login routes and settings,
@@ -72,10 +72,13 @@ statistics, banner preview, server-error/unauthorized pages, five login routes a
 payment entry and payment details, six app-management/new-app pages, both
 app-purchase routes and year-in-review. This is route adaptation coverage, not
 complete parameter, interaction or production validation.
+The three newer listing-translation page shapes are not yet adapted:
+`apps/[appId]/translate`, `app-translations/index-status` and
+`app-translations/[[...language]]`.
 Public additions are listed in `src/public-routes.mjs`; each uses an explicit
 server loader and lazy client component. Setup preserves its server JSON-LD.
 
-All 56 application locales share `../../src/i18n/locales.mjs`. Navigation,
+All 61 application locales share `../../src/i18n/locales.mjs`. Navigation,
 public caching and app invalidation use that list, including script/region tags.
 Unprefixed document URLs negotiate the exact supported `NEXT_LOCALE` cookie,
 then best-fit `Accept-Language`, then English. Noncanonical locale-prefix casing
@@ -120,8 +123,10 @@ unverifiable sessions redirect to localized login with a local `returnTo` path.
 Admin and developer entry points use developer login. Query strings are preserved.
 Backend outages fail closed rather than rendering protected loader data.
 
-The admin boundary uses the same shared permission predicate as the source admin
-layout. Signed-in users without any admin permission redirect to unauthorized.
+The admin boundary matches the source admin navigation guard, with a regression
+test for every permission. Listing managers can open the admin dashboard but not
+admin-only sections. Other signed-in users without an admin destination redirect
+to unauthorized.
 Permission-review detail additionally requires `moderation`, matching its source
 guard; a different administrative permission does not suffice. Its serialized
 props retain the source assessment identifier and its client moderation guard.

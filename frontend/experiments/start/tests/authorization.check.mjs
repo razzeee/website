@@ -234,7 +234,15 @@ test("app purchase routes require login, not app ownership, and year pages never
 })
 
 test("listing managers can open the admin dashboard but not admin-only sections", async () => {
-  const options = { fetchSession: async () => Response.json(user(["manage-apps"])) }
-  assert.deepEqual(await authorizePage("/en/admin", request("session=manager"), options), { layout: "admin" })
-  assert.deepEqual(await authorizePage("/en/admin/users", request("session=manager"), options), { redirect: "/en/unauthorized" })
+  const options = {
+    fetchSession: async () => Response.json(user(["manage-apps"])),
+  }
+  assert.deepEqual(
+    await authorizePage("/en/admin", request("session=manager"), options),
+    { layout: "admin" },
+  )
+  assert.deepEqual(
+    await authorizePage("/en/admin/users", request("session=manager"), options),
+    { redirect: "/en/unauthorized" },
+  )
 })
