@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-        # 6.0.2
+      # 6.0.2
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -82,6 +82,10 @@ jobs:
         working-directory: ./frontend
         run: pnpm install --frozen-lockfile
 
+      - name: Install Start experiment dependencies
+        working-directory: ./frontend/experiments/start
+        run: pnpm install --frozen-lockfile
+
       - name: Regenerate API client
         working-directory: ./frontend
         run: pnpm exec orval --project flathub-file-transfomer
@@ -89,9 +93,25 @@ jobs:
       - name: Discard non-backend target churn
         run: git checkout -- frontend/src/codegen-pipeline || true
 
-      - name: Verify build
+      - name: Test generated client consumers
+        working-directory: ./frontend
+        run: pnpm test
+
+      - name: Test Start contracts
+        working-directory: ./frontend/experiments/start
+        run: pnpm test
+        env:
+          REDIS_URL: redis://127.0.0.1:6379
+
+      - name: Verify Next build
         working-directory: ./frontend
         run: pnpm build
+
+      - name: Verify Start build
+        working-directory: ./frontend/experiments/start
+        run: pnpm build
+        env:
+          NEXT_PUBLIC_SENTRY_DSN: http://public@127.0.0.1:4101/1
 
       - name: Commit and push if changed
         env:
