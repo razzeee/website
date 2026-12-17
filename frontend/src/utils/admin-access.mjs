@@ -1,4 +1,4 @@
-export function hasAdminAccess(user, path = "/admin/") {
+export function hasAdminAccess(user) {
   return (
     Array.isArray(user?.permissions) &&
     [
@@ -7,7 +7,6 @@ export function hasAdminAccess(user, path = "/admin/") {
       "view-users",
       "modify-users",
       "manage-oidc-clients",
-      ...(path === "/admin" ? ["manage-apps"] : []),
     ].some((permission) => user?.permissions?.includes(permission))
   )
 }

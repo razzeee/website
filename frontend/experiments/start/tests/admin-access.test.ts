@@ -14,7 +14,7 @@ describe("Start admin access", () => {
         expect(
           hasAdminAccess(user, path),
           `${path}: ${permissions.join(",")}`,
-        ).toBe(hasAdminDestination(user, path === "/admin" ? "/" : "/admin/"))
+        ).toBe(hasAdminDestination(user))
       }
     }
   })
