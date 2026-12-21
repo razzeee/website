@@ -7,6 +7,12 @@ const request = (path) => new Request(`https://example.test${path}`)
 
 test("redirects preserve order, wildcard paths, schemes and query values", () => {
   for (const [path, target, status] of [
+    ["/app-translations", "https://example.test/metainfo-translations", 308],
+    [
+      "/de/app-translations/fr?app=org.mozilla.firefox",
+      "https://example.test/de/metainfo-translations/fr?app=org.mozilla.firefox",
+      308,
+    ],
     ["/home?tag=a&tag=b", "https://example.test/en/?tag=a&tag=b", 308],
     [
       "/apps/details/org.mozilla.firefox",

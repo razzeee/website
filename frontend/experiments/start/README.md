@@ -64,7 +64,7 @@ prototype uses a fixed development namespace, which must be cleared between buil
 The cache does not reproduce every Next ISR/L1/tag behavior; expiry and operational
 semantics require staging verification. Retired release namespaces need cleanup.
 
-The dispatcher adapts 71 of the current 74 source page shapes: home, app detail,
+The dispatcher adapts 71 of the current 75 source page shapes: home, app detail,
 category/subcategory, eight collections, search, about, setup/distro, install,
 badges, feeds, languages, consultants, privacy/terms, builds and its three subroutes,
 statistics, banner preview, server-error/unauthorized pages, five login routes and settings,
@@ -72,9 +72,9 @@ statistics, banner preview, server-error/unauthorized pages, five login routes a
 payment entry and payment details, six app-management/new-app pages, both
 app-purchase routes and year-in-review. This is route adaptation coverage, not
 complete parameter, interaction or production validation.
-The three newer listing-translation page shapes are not yet adapted:
-`apps/[appId]/translate`, `app-translations/index-status` and
-`app-translations/[[...language]]`.
+The four remaining page shapes are `apps/[appId]/translate`,
+`metainfo-translations/index-status`, `metainfo-translations/[[...language]]`
+and `admin/unattended-pull-requests`.
 Public additions are listed in `src/public-routes.mjs`; each uses an explicit
 server loader and lazy client component. Setup preserves its server JSON-LD.
 

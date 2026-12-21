@@ -24,8 +24,14 @@ function match(rule, path) {
 }
 function expand(value, params) {
   return value.replace(
-    /:([A-Za-z][A-Za-z0-9]*)[+*]?/g,
-    (all, name) => params[name] ?? all,
+    /(\/?):([A-Za-z][A-Za-z0-9]*)([+*]?)/g,
+    (token, slash, name, modifier) => {
+      const value = params[name]
+      if (value === undefined) {
+        return token
+      }
+      return modifier === "*" && value === "" ? "" : `${slash}${value}`
+    },
   )
 }
 export function redirectResponse(request) {
